@@ -79,7 +79,7 @@
     <p class="back-link"><a href="https://lessonos.app">&larr; Back to LessonOS</a></p>
 
     <h1>Privacy Policy for LessonOS</h1>
-    <p class="last-updated"><strong>Last Updated:</strong> November 26, 2026</p>
+    <p class="last-updated"><strong>Last Updated:</strong> December 1, 2026</p>
 
     <h2>1. Introduction</h2>
     <p>This Privacy Policy explains what information the LessonOS mobile application for Android and iOS (the "App") handles, where it goes, and the choices you have. The App is provided by Chumphon Jan Toolseram ("we", "our", or "us"). It forms part of our <a href="https://lessonos.app/terms.html">Terms of Use</a>.</p>
@@ -88,7 +88,7 @@
         <p><strong>In short:</strong></p>
         <ul>
             <li>Everything you enter (students, classes, attendance, leave requests, credit packages) is stored <strong>only on your device</strong>. There is no LessonOS account and we do not run any servers, so we cannot see this data.</li>
-            <li>The App uses <strong>Google's Firebase</strong> services for usage analytics and crash reports. These collect technical and usage information about the App and your device, not the records you enter.</li>
+            <li>The App uses <strong>Google's Firebase</strong> services for crash reports. Usage analytics is paused starting with version 1.16.1; older versions may continue sending it. These services collect technical information about the App and your device, not the records you enter.</li>
             <li>Backups are optional and go to <strong>your own</strong> Google Drive (Android) or iCloud (iOS).</li>
             <li>Purchases are handled by Google Play or the Apple App Store. We never receive your payment details.</li>
         </ul>
@@ -104,17 +104,18 @@
     <p>If you record information about other people, such as students or their parents, you are responsible for having the right to do so under the privacy laws that apply to you.</p>
 
     <h2>3. Analytics and crash reporting (Firebase)</h2>
-    <p>The App includes the following Google Firebase software development kits (SDKs), which start automatically when the App opens:</p>
+    <p>Starting with version <strong>1.16.1 on Android and iOS, Firebase usage analytics collection is paused</strong>. Crash reporting remains enabled to help us fix problems. Older versions may continue sending usage analytics. This change does not delete previously collected data or disable the attendance reports stored in the App. The Firebase SDKs remain included:</p>
     <div class="table-wrap">
     <table>
         <tr><th>Service</th><th>Android</th><th>iOS</th><th>Purpose</th></tr>
-        <tr><td>Google Analytics for Firebase</td><td>Yes</td><td>Yes</td><td>Understand how many people use the App, which versions and devices they use, and how the App is used overall</td></tr>
+        <tr><td>Google Analytics for Firebase</td><td>Yes</td><td>Yes</td><td>Collection paused from 1.16.1. Earlier versions collect overall app usage, version and device information.</td></tr>
         <tr><td>Firebase Crashlytics</td><td>Yes</td><td>Yes</td><td>Find and fix crashes</td></tr>
         <tr><td>Firebase Cloud Messaging</td><td>No</td><td>Included</td><td>Push messaging library. The App does not ask for notification permission and does not send you notifications.</td></tr>
     </table>
     </div>
 
     <h3>What these services collect</h3>
+    <p>The usage-event, Analytics identifier and approximate-location descriptions below apply to older versions with Analytics collection enabled. Crashlytics still collects crash and diagnostic information in 1.16.1. Android ML Kit diagnostics are described separately below under QR check-in.</p>
     <ul>
         <li><strong>Usage events collected automatically by the Analytics SDK</strong>, such as first open, app sessions, screen views, engagement time, app updates and, where supported, in-app purchase events (product, price and currency, but no payment details). The App does not log any custom analytics events of its own.</li>
         <li><strong>Device and app information</strong>, such as device model, operating system version, language setting, app version and country or region.</li>
@@ -126,7 +127,7 @@
 
     <h3>Advertising identifiers</h3>
     <ul>
-        <li><strong>Android:</strong> the App declares the advertising ID permission, so Google Analytics for Firebase can read your device's advertising ID. The App shows no ads. You can reset or delete your advertising ID at any time in your device settings (for example Settings &rarr; Privacy &rarr; Ads, or Settings &rarr; Google &rarr; Ads, depending on your device). If you delete it, Analytics no longer receives it.</li>
+        <li><strong>Android:</strong> the App retains the advertising ID permission. In versions before 1.16.1, Google Analytics for Firebase can read your device's advertising ID. Firebase Analytics collection is paused from 1.16.1. The App shows no ads. You can reset or delete your advertising ID at any time in your device settings (for example Settings &rarr; Privacy &rarr; Ads, or Settings &rarr; Google &rarr; Ads, depending on your device). If you delete it, Analytics no longer receives it.</li>
         <li><strong>iOS:</strong> the App does not ask for App Tracking Transparency permission, so iOS does not give the App your advertising identifier (IDFA) and it is not collected. The App does not track you across other companies' apps or websites.</li>
     </ul>
 
@@ -179,7 +180,7 @@
     <h2>7. Who we share data with</h2>
     <p>We do not sell or rent personal information, and we do not share it for advertising. Information reaches third parties only as described above:</p>
     <ul>
-        <li><strong>Google</strong>: Firebase Analytics and Crashlytics (both platforms), ML Kit technical diagnostics (Android QR scanning), Google Play purchases, and Google Drive backups and Android Auto Backup if you use them.</li>
+        <li><strong>Google</strong>: Firebase Crashlytics (both platforms) and Analytics in versions before 1.16.1, ML Kit technical diagnostics (Android QR scanning), Google Play purchases, and Google Drive backups and Android Auto Backup if you use them.</li>
         <li><strong>Apple</strong>: App Store purchases, and iCloud backups if you use them.</li>
     </ul>
     <p>We may disclose information if required by law.</p>
@@ -204,7 +205,7 @@
         <li><strong>Delete</strong> your data with Reset All Data in Settings, or by uninstalling the App.</li>
         <li><strong>Advertising ID (Android):</strong> reset or delete it in your device settings.</li>
         <li><strong>Backups:</strong> stop using them, revoke Google Drive access, or delete backup files as described in section 5.</li>
-        <li><strong>Analytics and crash reports:</strong> the App currently has no setting to turn these off. Uninstalling the App stops all collection.</li>
+        <li><strong>Analytics and crash reports:</strong> Firebase usage analytics is paused from 1.16.1. Crash reporting remains enabled, with no in-app switch. Older versions have no in-app switch for Analytics. Uninstalling the App stops future collection by the App; previously collected information follows the retention periods above.</li>
         <li>Depending on where you live (for example under the GDPR in the EU/UK or state privacy laws in the US), you may have rights to access, correct, delete or object to the processing of your personal information. Because Firebase data is linked only to random installation IDs and not to your name or email, we may be unable to find data belonging to a specific person, but contact us and we will help as far as we can.</li>
     </ul>
 
