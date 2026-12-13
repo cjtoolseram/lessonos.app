@@ -1,612 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LessonOS — Attendance &amp; Class Credits for Coaches</title>
-    <meta name="description" content="Track class attendance on one phone. No login. Works offline. From LessonOS 1.19, new Free users can track up to 10 active members and one class.">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #fafbfc;
-        }
-
-        /* Language toggle */
-        .lang-toggle {
-            position: absolute;
-            top: 20px;
-            right: 24px;
-            z-index: 10;
-            display: flex;
-            gap: 4px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 8px;
-            padding: 3px;
-        }
-        .lang-btn {
-            background: none;
-            border: none;
-            color: rgba(255,255,255,0.7);
-            padding: 6px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-        .lang-btn.active {
-            background: rgba(255,255,255,0.25);
-            color: white;
-        }
-        .lang-btn:hover {
-            color: white;
-        }
-
-        /* Hero */
-        .hero {
-            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
-            color: white;
-            text-align: center;
-            padding: 80px 20px 60px;
-            position: relative;
-        }
-        .hero-logo {
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-        }
-        .hero-logo img {
-            width: 72px;
-            height: 72px;
-            border-radius: 16px;
-            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
-        }
-        .hero-logo span {
-            color: #8ec5fc;
-        }
-        .hero-tagline {
-            font-size: 1.3rem;
-            font-weight: 300;
-            opacity: 0.9;
-            margin-bottom: 24px;
-        }
-        .hero-desc {
-            max-width: 600px;
-            margin: 0 auto;
-            font-size: 1.05rem;
-            opacity: 0.85;
-            line-height: 1.7;
-        }
-
-        /* Features */
-        .features-section {
-            max-width: 960px;
-            margin: -30px auto 0;
-            padding: 0 20px;
-            position: relative;
-            z-index: 1;
-        }
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-        .feature {
-            background: white;
-            padding: 28px 24px;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .feature:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 24px rgba(0,0,0,0.1);
-        }
-        .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 12px;
-            display: block;
-        }
-        .feature h3 {
-            color: #1a73e8;
-            font-size: 1.05rem;
-            margin-bottom: 8px;
-        }
-        .feature p {
-            color: #5f6368;
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-        .coming-soon {
-            display: inline-block;
-            background: #fef7e0;
-            color: #b06d00;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-left: 6px;
-            vertical-align: middle;
-            letter-spacing: 0.3px;
-        }
-
-        /* Who section */
-        .who-section {
-            max-width: 960px;
-            margin: 60px auto;
-            padding: 0 20px;
-            text-align: center;
-        }
-        .who-section h2 {
-            color: #1a73e8;
-            font-size: 1.6rem;
-            margin-bottom: 16px;
-        }
-        .who-tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 20px;
-        }
-        .who-tag {
-            background: #e8f0fe;
-            color: #1a73e8;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        /* Pricing */
-        .pricing-section {
-            max-width: 1000px;
-            margin: 20px auto 40px;
-            padding: 0 20px;
-        }
-        .pricing-section h2 {
-            color: #1a73e8;
-            font-size: 1.8rem;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .pricing-sub {
-            text-align: center;
-            color: #5f6368;
-            margin-bottom: 32px;
-            font-size: 1rem;
-        }
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-        .pricing-card {
-            background: white;
-            border-radius: 16px;
-            padding: 32px 24px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-        .pricing-card.featured {
-            border: 2px solid #1a73e8;
-            transform: scale(1.03);
-        }
-        .pricing-badge {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: #1a73e8;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-        .pricing-tier {
-            color: #1a73e8;
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-        .pricing-price {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #202124;
-            margin-bottom: 4px;
-        }
-        .pricing-price small {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: #5f6368;
-        }
-        .pricing-alt {
-            color: #3c4043;
-            font-size: 0.92rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .pricing-trial {
-            display: inline-block;
-            align-self: flex-start;
-            background: #e6f4ea;
-            color: #137333;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-        }
-        .pricing-note {
-            color: #5f6368;
-            font-size: 0.85rem;
-            margin-bottom: 20px;
-        }
-        .pricing-fine {
-            color: #5f6368;
-            font-size: 0.8rem;
-            line-height: 1.5;
-            border-top: 1px solid #f1f3f4;
-            padding-top: 12px;
-        }
-        .pricing-currency {
-            text-align: center;
-            color: #80868b;
-            font-size: 0.82rem;
-            margin-top: 28px;
-        }
-        .pricing-features {
-            list-style: none;
-            padding: 0;
-            margin: 0 0 24px;
-            flex-grow: 1;
-        }
-        .pricing-features li {
-            padding: 8px 0;
-            color: #3c4043;
-            font-size: 0.92rem;
-            border-bottom: 1px solid #f1f3f4;
-            display: flex;
-            align-items: start;
-            gap: 8px;
-        }
-        .pricing-features li:last-child {
-            border-bottom: none;
-        }
-        .pricing-features li::before {
-            content: "✓";
-            color: #1a73e8;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-        .pricing-features li.disabled {
-            color: #9aa0a6;
-        }
-        .pricing-features li.disabled::before {
-            content: "—";
-            color: #9aa0a6;
-        }
-        .pricing-note-box {
-            max-width: 800px;
-            margin: 16px auto 0;
-            padding: 20px;
-            background: #e8f0fe;
-            border-radius: 12px;
-            text-align: center;
-            color: #1a73e8;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        @media (max-width: 720px) {
-            .pricing-grid { grid-template-columns: 1fr; }
-            .pricing-card.featured { transform: none; }
-        }
-
-        /* CTA */
-        .cta-section {
-            text-align: center;
-            padding: 50px 20px 60px;
-            background: white;
-            margin-top: 40px;
-        }
-        .cta-section h2 {
-            color: #202124;
-            font-size: 1.6rem;
-            margin-bottom: 12px;
-        }
-        .cta-section p {
-            color: #5f6368;
-            margin-bottom: 24px;
-        }
-        .cta-badges {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .cta-badge {
-            display: inline-block;
-            background: #1a73e8;
-            color: white;
-            padding: 14px 36px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: background 0.2s;
-        }
-        .cta-badge:hover {
-            background: #1557b0;
-        }
-        .cta-badge.apple {
-            background: #000;
-        }
-        .cta-badge.apple:hover {
-            background: #333;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid #e8eaed;
-            background: #fafbfc;
-        }
-        .footer a {
-            color: #1a73e8;
-            text-decoration: none;
-            margin: 0 16px;
-            font-size: 0.9rem;
-        }
-        .footer a:hover {
-            text-decoration: underline;
-        }
-        .footer .copyright {
-            color: #9aa0a6;
-            font-size: 0.82rem;
-            margin-top: 12px;
-        }
-
-        @media (max-width: 720px) {
-            .features { grid-template-columns: 1fr 1fr; }
-            .hero { padding: 60px 20px 50px; }
-            .hero-logo { font-size: 2.5rem; }
-        }
-        @media (max-width: 480px) {
-            .features { grid-template-columns: 1fr; }
-            .hero-tagline { font-size: 1.1rem; }
-        }
-
-        .hero-downloads { margin: 28px auto 16px; }
-        .hero-free { max-width: 620px; margin: 0 auto; font-size: .95rem; }
-        .hero-guide { display: inline-block; color: white; margin-top: 16px; text-underline-offset: 4px; }
-        .product-proof { max-width: 1040px; margin: 0 auto; padding: 64px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-        .eyebrow { color: #165db5; font-size: .78rem; letter-spacing: .08em; font-weight: 700; }
-        .product-proof h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; margin: 14px 0 20px; color: #16365f; }
-        .product-proof ul { padding-left: 20px; margin: 20px 0; }
-        .product-proof li { margin: 9px 0; }
-        .device-note { font-size: .88rem; color: #596779; }
-        .product-images { display: flex; gap: 16px; align-items: flex-start; }
-        .product-images figure { flex: 1; min-width: 0; text-align: center; }
-        .product-images img { width: 100%; height: auto; border: 5px solid #15365d; border-radius: 24px; box-shadow: 0 14px 30px #16365f20; }
-        .product-images figcaption { margin-top: 12px; color: #596779; font-size: .88rem; }
-        .quick-start { max-width: 1040px; margin: 0 auto 64px; padding: 0 24px; scroll-margin-top: 24px; }
-        .quick-start h2 { text-align: center; color: #16365f; margin-bottom: 24px; }
-        .quick-start ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-left: 24px; }
-        .quick-start li { padding-left: 4px; }
-        .quick-start p { color: #596779; margin-top: 8px; }
-        .features-section { margin-top: 0; }
-        @media (max-width: 700px) {
-            .product-proof { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
-            .product-images { max-width: 480px; margin: auto; }
-            .quick-start ol { grid-template-columns: 1fr; gap: 22px; }
-            .hero-downloads { flex-direction: column; align-items: stretch; max-width: 320px; }
-            .hero-downloads a { text-align: center; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LessonOS | Class Attendance &amp; Pass Tracker for Coaches</title>
+<meta name="description" content="Track attendance, class passes and renewals on your phone. Free for one class and 10 active members. Works offline on iPhone, iPad and Android.">
+<link rel="canonical" href="https://lessonos.app/">
+<link rel="alternate" hreflang="en" href="https://lessonos.app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lessonos.app/zh/">
+<link rel="alternate" hreflang="x-default" href="https://lessonos.app/">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/jakarta.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LessonOS | Class Attendance &amp; Pass Tracker for Coaches">
+<meta property="og:description" content="Track attendance, class passes and renewals on your phone. Free for one class and 10 active members. Works offline on iPhone, iPad and Android.">
+<meta property="og:site_name" content="LessonOS">
+<meta property="og:url" content="https://lessonos.app/">
+<meta property="og:image" content="https://lessonos.app/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "LessonOS | Class Attendance & Pass Tracker for Coaches", "description": "Track attendance, class passes and renewals on your phone. Free for one class and 10 active members. Works offline on iPhone, iPad and Android.", "url": "https://lessonos.app/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "LessonOS", "url": "https://lessonos.app/"}, "about": {"@type": "MobileApplication", "name": "LessonOS", "operatingSystem": ["iOS", "iPadOS", "Android"], "applicationCategory": "BusinessApplication", "installUrl": ["https://apps.apple.com/app/lessonos/id6761799063", "https://play.google.com/store/apps/details?id=com.cjtoolseram.lessonos"]}}</script>
+<script defer src="/assets/site.js"></script>
 </head>
-<body>
-    <div class="hero">
-        <div class="lang-toggle">
-            <button class="lang-btn active" onclick="setLang('en')">EN</button>
-            <button class="lang-btn" onclick="setLang('zh')">中文</button>
-        </div>
-        <div class="hero-logo">
-            <img src="logo.png" alt="LessonOS logo">
-            Lesson<span>OS</span>
-        </div>
-        <p class="hero-tagline" data-en="Attendance and class credits, without the paperwork" data-zh="考勤和课时管理，告别纸笔记录"></p>
-        <p class="hero-desc" data-en="Check members in, track remaining credits, and see who needs to renew — all on one phone. No login. Works offline." data-zh="签到、扣课时、查看即将到期的会员，全部在一部手机上完成。无需注册，离线也能用。"></p>
-        <div class="cta-badges hero-downloads">
-            <a class="cta-badge apple" href="https://apps.apple.com/app/lessonos/id6761799063" data-en="Download for iPhone &amp; iPad" data-zh="下载 iPhone 和 iPad 版"></a>
-            <a class="cta-badge" href="https://play.google.com/store/apps/details?id=com.cjtoolseram.lessonos" data-en="Get it on Google Play" data-zh="在 Google Play 下载"></a>
-        </div>
-        <p class="hero-free" data-en="From version 1.19, new Free users get attendance for up to 10 active members and 1 class." data-zh="从 1.19 版起，新免费用户可记录最多 10 名在读学员、1 个班级的考勤。">From version 1.19, new Free users get attendance for up to 10 active members and 1 class.</p>
-        <a class="hero-guide" href="#quick-start" data-en="See how to take your first attendance ↓" data-zh="了解如何完成第一次签到 ↓"></a>
-    </div>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="logo" href="/"><img width="64" height="64" alt="" src="/apple-touch-icon.png">Lesson<span>OS</span></a>
+<button class="menu" hidden aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg></button>
+<nav id="navlinks">
+  <a href="#how-it-works">How it works</a>
+  <details class="classes"><summary>Who it’s for<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary><div><a href="/martial-arts-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" />
+  <path d="M11 12 5.12 2.2" />
+  <path d="m13 12 5.88-9.8" />
+  <path d="M8 7h8" />
+  <circle cx="12" cy="17" r="5" />
+  <path d="M12 18v-2h-.5" /></svg>Martial arts</a><a href="/dance-class-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" />
+  <circle cx="9" cy="18" r="4" /></svg>Dance</a><a href="/fitness-class-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
+  <path d="m2.5 21.5 1.4-1.4" />
+  <path d="m20.1 3.9 1.4-1.4" />
+  <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
+  <path d="m9.6 14.4 4.8-4.8" /></svg>Fitness</a><a href="/tutor-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Tutoring</a></div></details>
+  <a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+</nav>
+<a class="lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></svg>中文</a>
+<a href="#download" class="cta get">Get the app<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+<a class="cta mobile-price" href="#pricing">Pricing</a></div></header>
+<main id="main"><section class="hero"><div class="wrap split">
+<div class="pitch">
+<p class="eyebrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3H5" />
+  <path d="M21 13V5" />
+  <path d="M21 5a2 2 0 0 0-2-2" />
+  <path d="M3 19a2 2 0 0 0 2 2" />
+  <path d="M3 5v14" />
+  <path d="M5 3a2 2 0 0 0-2 2" />
+  <path d="m16 19 2 2 4-4" />
+  <path d="M16 2v3" />
+  <path d="M3 9h18" />
+  <path d="M5 21h7.5" />
+  <path d="M8 2v3" /></svg>For coaches and small studios</p>
+<h1>Run your studio <span>from your phone.</span></h1>
+<p class="lead">Take attendance, track class passes and see who needs to renew. Even offline.</p>
+<div class="stores">
+    <a href="https://apps.apple.com/app/lessonos/id6761799063" aria-label="App Store · iPhone &amp; iPad">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.1.7c.2 1.6-.5 3.1-1.3 4.1-1 1.2-2.5 2-3.9 1.9-.2-1.6.6-3.2 1.5-4.2.9-1 2.4-1.7 3.7-1.8ZM21.8 17.7c-.5 1.3-1.1 2.4-2 3.6-1 1.3-2 2.2-3.3 2.2-1.4 0-2.2-.9-4.1-.9-1.8 0-2.6.9-4 .9-1.3 0-2.4-1.1-3.5-2.6C2 17 1.2 11.7 3.3 8.8c1.1-1.6 2.8-2.5 4.5-2.5 1.6 0 3.2 1.1 4.2 1.1 1.1 0 3.1-1.3 5-1.2 1.3.1 3.1.6 4.4 2.4-4 2.3-3.4 7.5.4 9.1Z"/></svg>
+    <span><small>Download on the</small>App Store</span></a>
+    <a href="https://play.google.com/store/apps/details?id=com.cjtoolseram.lessonos" aria-label="Google Play · Android"><svg aria-hidden="true" viewBox="0 0 24 26"><path fill="#32bcff" d="M2 1L14 13 2 25Q1 24 1 23V3Q1 2 2 1"/><path fill="#22d481" d="M2 1Q3 0 5 1L18 8.6 14 13Z"/><path fill="#ffd352" d="M14 13l4-4.4 5 3q1.8 1.4 0 2.8l-5 3Z"/><path fill="#ff5059" d="M14 13l4 4.4L5 25q-2 1-3 0Z"/></svg>
+    <span><small>GET IT ON</small>Google Play</span></a></div>
+<p class="free"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><a href="#pricing">Free for 1 class, 10 members</a><i></i>No login</p>
+</div><div class="stage" role="img" aria-label="LessonOS class register on a phone, with sample check-in and class pass details">
+<div class="device ios"><img fetchpriority="high" width="420" height="910" src="/images/checkin-ios.webp" alt=""></div>
+<div class="float success"><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span><div><strong>Checked in</strong><small>Adult BJJ</small></div></div>
+<div class="float pass"><div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="m9 12 2 2 4-4" /></svg>Class pass</div><strong>6 classes left</strong><div class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+</div></div></section>
+<div class="industries"><div class="wrap"><p>Explore by class</p><a href="/martial-arts-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" />
+  <path d="M11 12 5.12 2.2" />
+  <path d="m13 12 5.88-9.8" />
+  <path d="M8 7h8" />
+  <circle cx="12" cy="17" r="5" />
+  <path d="M12 18v-2h-.5" /></svg>Martial arts<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a><a href="/dance-class-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" />
+  <circle cx="9" cy="18" r="4" /></svg>Dance<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a><a href="/fitness-class-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
+  <path d="m2.5 21.5 1.4-1.4" />
+  <path d="m20.1 3.9 1.4-1.4" />
+  <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
+  <path d="m9.6 14.4 4.8-4.8" /></svg>Fitness<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a><a href="/tutor-attendance/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Tutoring<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></div></div>
+<section class="block wrap" id="how-it-works"><p class="kicker">How it works</p>
+<h2>One tap to take attendance.</h2>
+<div class="walk" id="quick-start"><div class="story">
+<h3>Try a check-in</h3>
+<p>Add a class, enroll your members, then tap a name when they arrive.</p>
+<p>With Pro, a check-in can also take one class off a pass. Try it with Mia’s sample pass.</p>
+<a class="inline" href="#pricing">Compare plans<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a></div>
+<div class="demo"><div class="register"><div class="row"><strong>Saturday yoga</strong><small>Example</small></div>
+<div class="person"><span>ML</span><div><strong>Mia Lee</strong><small>10-class pass</small></div><button type="button" class="cta" id="checkin" disabled data-start="Check in" data-back="Undo">Check in</button></div>
+<div class="punch" aria-hidden="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div>
+<div class="row balance" role="status"><strong id="amount" data-start="10 classes left" data-done="9 classes left">10 classes left</strong>
+<span id="done" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Checked in</span></div></div></div></div></section>
+<p class="kicker pro-label">Included in Pro</p><section class="extras wrap" aria-label="Pro features">
+<article><div class="art qr"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12v4a1 1 0 0 1-1 1h-4" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M17 8V7" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M7 17h.01" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <rect x="7" y="7" width="5" height="5" rx="1" /></svg></div>
+<h3>Scan at the door</h3><p>Students show a saved QR card to your camera. They don’t need the app.</p>
+<a class="inline" href="/qr-check-in/">QR check-in guide<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a></article>
+<article><div class="art message"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></div>
+<h3>Remind members on WhatsApp</h3><p>See who’s running low. Review a reminder and send it when you’re ready.</p>
+<q>Hi Mia, you have one class left. Want to renew?</q></article>
+<article><div class="art brand"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg></div>
+<h3>Make it yours</h3><p>Add your logo and choose a color for the app header and your members’ QR cards.</p>
+</article></section>
+<section class="plans block" id="pricing"><div class="wrap">
+<p class="kicker">Pricing</p><h2>Start free. Grow at your pace.</h2>
+<div class="pair">
+<article><h3>Free</h3>
+<p class="cost">$0</p><p>No time limit</p>
+<ul><li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>1 class, up to 10 active members</li><li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Check-in and attendance history</li><li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Export your member list</li></ul>
+<a class="cta" href="#download">Start free<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a></article>
+<article><h3>Pro</h3><p class="cost">$4.99 <small>/ month</small></p>
+<p>Or $39.99 a year · Save 33%</p>
+<ul><li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Unlimited members and classes</li><li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Passes, payment records and reports</li><li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>QR check-in, branding and reminders</li><li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Backups and full CSV export</li></ul>
+<a class="cta" href="#download">Get Pro in the app<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a></article>
+</div>
+<p class="fine">US App Store prices. Check your store for local prices and a 7-day trial if eligible.<br>Subscriptions renew automatically. Cancel in your store.</p></div></section>
 
-    <section class="product-proof" aria-labelledby="proof-title">
-        <div>
-            <p class="eyebrow" data-en="FOR OWNER-OPERATED STUDIOS" data-zh="为亲自管理教学的小型工作室而设计"></p>
-            <h1 id="proof-title" data-en="Teach the class. Let LessonOS keep the record." data-zh="专心上课，让 LessonOS 帮您做好记录。"></h1>
-            <p data-en="A simple tool for martial arts, dance, fitness and other small classes. Track attendance and class passes without a member app or a shared online system." data-zh="适合武术、舞蹈、健身等小班课程。管理考勤和课卡，无需会员另装应用，也无需共享在线系统。"></p>
-            <ul>
-                <li data-en="One-tap check-in with automatic credit deduction" data-zh="一键签到，自动扣除课时"></li>
-                <li data-en="See remaining credits and membership end dates" data-zh="查看剩余课时和会员到期日"></li>
-                <li data-en="Your roster stays on your device; optional backups are available with Pro" data-zh="学员数据保存在您的设备上；Pro 提供可选备份功能"></li>
-            </ul>
-            <p class="device-note" data-en="Available on iPhone, iPad and Android. Each device keeps its own data; backups do not provide live sync." data-zh="支持 iPhone、iPad 和安卓。每台设备独立保存数据，备份不等于实时同步。"></p>
-        </div>
-        <div class="product-images">
-            <figure><img src="images/checkin-ios.webp" width="420" height="910" alt="LessonOS on iPhone: class check-in and remaining credits"><figcaption data-en="iPhone" data-zh="iPhone"></figcaption></figure>
-            <figure><img src="images/checkin-android.webp" width="420" height="933" alt="LessonOS on Android: class check-in and remaining credits"><figcaption data-en="Android" data-zh="安卓"></figcaption></figure>
-        </div>
-    </section>
-    <section id="quick-start" class="quick-start" aria-labelledby="quick-title">
-        <h2 id="quick-title" data-en="Your first class, in three steps" data-zh="三步开始管理您的课程"></h2>
-        <ol>
-            <li><strong data-en="Add your students" data-zh="添加学员"></strong><p data-en="Start with a name. Add credits, dates and contact details when you need them." data-zh="只需姓名即可开始，需要时再填写课时、日期和联系方式。"></p></li>
-            <li><strong data-en="Create a class and enroll members" data-zh="创建班级并添加学员"></strong><p data-en="Choose the class days and time, then select who attends it." data-zh="设置上课日期和时间，再选择参加该班的学员。"></p></li>
-            <li><strong data-en="Tap to check in" data-zh="点击签到"></strong><p data-en="Open Check-in, choose the class and mark who came. Credit balances update automatically." data-zh="打开签到页面，选择班级并记录到课学员，课时余额自动更新。"></p></li>
-        </ol>
-    </section>
-
-    <div class="features-section">
-        <div class="features">
-            <div class="feature">
-                <span class="feature-icon">&#x1F393;</span>
-                <h3 data-en="Student Management" data-zh="学员管理"></h3>
-                <p data-en="Track students, contact info, credit balances, and enrollment status." data-zh="管理学员信息、联系方式、课时余额和报名状态。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x1F4C5;</span>
-                <h3 data-en="Class Scheduling" data-zh="课程排班"></h3>
-                <p data-en="Set up recurring weekly classes with day-of-week and time scheduling." data-zh="设置每周循环课程，支持按星期和时间灵活排班。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x2714;&#xFE0F;</span>
-                <h3 data-en="Quick Check-In" data-zh="快速签到"></h3>
-                <p data-en="One-tap attendance check-in with automatic credit deduction." data-zh="一键签到考勤，自动扣减课时。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x1F4CB;</span>
-                <h3 data-en="Leave Management" data-zh="请假管理"></h3>
-                <p data-en="Handle leave requests with approval workflows." data-zh="处理请假申请，支持审批流程。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x1F4E6;</span>
-                <h3 data-en="Credit Packages" data-zh="课时套餐"></h3>
-                <p data-en="Create reusable credit bundles, assign to students, and track purchase history." data-zh="创建可复用课时套餐，分配给学员，追踪购买记录。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x1F4CA;</span>
-                <h3 data-en="Attendance Analytics" data-zh="考勤分析"></h3>
-                <p data-en="Weekly and monthly stats, per-class breakdown, and most active students." data-zh="周/月统计、班级明细、最活跃学员排名。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x1F4F1;</span>
-                <h3 data-en="Kiosk Mode" data-zh="自助签到"></h3>
-                <p data-en="Student-facing self-check-in screen for front desk tablets." data-zh="学员自助签到屏幕，适用于前台平板。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x2601;&#xFE0F;</span>
-                <h3 data-en="Cloud Backup" data-zh="云端备份"></h3>
-                <p data-en="Back up to Google Drive (Android) or iCloud (iOS) for safekeeping." data-zh="备份到 Google Drive（安卓）或 iCloud（iOS），安全可靠。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x1F4C4;</span>
-                <h3 data-en="CSV Export & Import" data-zh="CSV 导入导出"></h3>
-                <p data-en="Export data to spreadsheets and bulk import students from CSV." data-zh="导出数据到表格，批量导入学员。"></p>
-            </div>
-            <div class="feature">
-                <span class="feature-icon">&#x1F30D;</span>
-                <h3 data-en="7 Languages" data-zh="7种语言"></h3>
-                <p data-en="English, Chinese, Japanese, Spanish, Malay, Indonesian, and French." data-zh="英语、中文、日语、西班牙语、马来语、印尼语、法语。"></p>
-            </div>
-        </div>
-    </div>
-
-    <div class="pricing-section" id="pricing">
-        <h2 data-en="Simple, Honest Pricing" data-zh="简单透明的价格"></h2>
-        <p class="pricing-sub" data-en="Start free. Upgrade to Pro when your classes grow." data-zh="免费开始，课程规模扩大时再升级专业版。"></p>
-        <div class="pricing-grid">
-            <div class="pricing-card">
-                <div class="pricing-tier" data-en="Free" data-zh="免费版"></div>
-                <div class="pricing-price">$0</div>
-                <div class="pricing-note" data-en="Free forever" data-zh="永久免费"></div>
-                <ul class="pricing-features">
-                    <li data-en="Up to 10 active members" data-zh="最多 10 名在读学员"></li>
-                    <li data-en="1 class" data-zh="1 个班级"></li>
-                    <li data-en="Check-in and attendance history" data-zh="签到和考勤记录"></li>
-                    <li data-en="CSV export (students)" data-zh="CSV 导出（学员）"></li>
-                    <li data-en="Dark mode & 7 languages" data-zh="深色模式和 7 种语言"></li>
-                </ul>
-            </div>
-            <div class="pricing-card featured">
-                <span class="pricing-badge" data-en="MOST POPULAR" data-zh="最受欢迎"></span>
-                <div class="pricing-tier" data-en="Pro" data-zh="专业版"></div>
-                <div class="pricing-price">$4.99 <small data-en="/ month" data-zh="/ 月"></small></div>
-                <div class="pricing-alt" data-en="or $39.99 / year (save 33%)" data-zh="或 $39.99 / 年（节省 33%）"></div>
-                <span class="pricing-trial" data-en="7-day trial if eligible" data-zh="符合条件可试用 7 天"></span>
-                <div class="pricing-note" data-en="Everything in Free, plus:" data-zh="包含免费版所有功能，另加："></div>
-                <ul class="pricing-features">
-                    <li data-en="Unlimited students, classes & credit packages" data-zh="无限学员、班级和课时套餐"></li>
-                    <li data-en="Full analytics: 30- and 90-day trends, top attendees" data-zh="完整数据分析：30 天和 90 天趋势、出勤最多学员"></li>
-                    <li data-en="Packages, payments and leave requests" data-zh="课时套餐、收款记录和请假申请"></li>
-                    <li data-en="Make-up credits for approved leaves" data-zh="批准请假后发放补课课时"></li>
-                    <li data-en="Kiosk mode for front-desk self check-in" data-zh="前台自助签到模式"></li>
-                    <li data-en="CSV import & full data export" data-zh="CSV 导入和全部数据导出"></li>
-                    <li data-en="Backup & restore: Google Drive (Android), iCloud (iOS)" data-zh="备份与恢复：Google Drive（安卓）、iCloud（iOS）"></li>
-                </ul>
-                <div class="pricing-fine" data-en="Monthly or yearly subscription. Trial eligibility is set by your store. Renews automatically; cancel anytime in Google Play or the App Store." data-zh="按月或按年订阅。试用资格以商店显示为准。订阅自动续期，可随时在 Google Play 或 App Store 中取消。"></div>
-            </div>
-
-        </div>
-        <div class="pricing-note-box" data-en="The new Free plan starts with version 1.19. Normal updates and compatible full backup restores keep your earlier Free plan. If Pro ends, your records stay saved." data-zh="新版免费方案从 1.19 版开始。正常更新或恢复兼容的完整备份，可保留原有免费方案。专业版到期后，记录仍会保留。">The new Free plan starts with version 1.19. Normal updates and compatible full backup restores keep your earlier Free plan. If Pro ends, your records stay saved.</div>
-        <p class="pricing-currency" data-en="US App Store prices shown. Check the app for your local price." data-zh="此处显示美国 App Store 的价格。请在应用中查看当地价格。">US App Store prices shown. Check the app for your local price.</p>
-        <div class="pricing-note-box" data-en="Already bought Lifetime, or Pro/Business before subscriptions? You keep Pro. Use Restore purchases with your original store account. Purchases do not transfer between Android and iOS." data-zh="已购买永久版，或订阅推出前的专业版／商务版？您的 Pro 权益继续保留。请使用原商店账号恢复购买。购买不能在安卓和 iOS 之间转移。"></div>
-        <p class="pricing-currency" data-en="We’re moving to monthly and yearly plans. Older app versions may still offer Lifetime during the update." data-zh="我们正逐步改为月付和年付。更新期间，旧版应用可能仍提供永久版。"></p>
-    </div>
-
-    <div class="who-section">
-        <h2 data-en="Built for" data-zh="适用于"></h2>
-        <div class="who-tags">
-            <span class="who-tag" data-en="Music Schools" data-zh="音乐学校"></span>
-            <a class="who-tag" href="/martial-arts-attendance/" data-en="Martial Arts Studios" data-zh="武术馆">Martial Arts Studios</a>
-            <span class="who-tag" data-en="Tutoring Centers" data-zh="辅导机构"></span>
-            <span class="who-tag" data-en="Dance Academies" data-zh="舞蹈学院"></span>
-            <span class="who-tag" data-en="Language Schools" data-zh="语言学校"></span>
-            <span class="who-tag" data-en="Swim Schools" data-zh="游泳学校"></span>
-        </div>
-    </div>
-
-    <div class="cta-section">
-        <h2 data-en="Get Started" data-zh="立即开始"></h2>
-        <p data-en="Available on Google Play and the App Store." data-zh="已在 Google Play 和 App Store 上架。"></p>
-        <div class="cta-badges">
-            <a class="cta-badge" href="https://play.google.com/store/apps/details?id=com.cjtoolseram.lessonos" target="_blank" data-en="Google Play" data-zh="Google Play"></a>
-            <a class="cta-badge apple" href="https://apps.apple.com/app/lessonos/id6761799063" target="_blank" data-en="App Store" data-zh="App Store"></a>
-        </div>
-    </div>
-
-    <div class="footer" id="support">
-        <a href="https://lessonos.app/privacy.html" data-en="Privacy Policy" data-zh="隐私政策"></a>
-        <a href="https://lessonos.app/terms.html" data-en="Terms of Use" data-zh="使用条款"></a>
-        <a href="/qr-check-in/" data-en="QR Check-in Guide" data-zh="扫码签到指南"></a>
-        <a href="mailto:cjtoolseram@gmail.com" data-en="Contact Support" data-zh="联系支持"></a>
-        <div class="copyright">&copy; 2026 LessonOS. All rights reserved.</div>
-    </div>
-
-    <script>
-        function setLang(lang) {
-            document.querySelectorAll('[data-en]').forEach(function(el) {
-                el.textContent = el.getAttribute('data-' + lang);
-            });
-            document.querySelectorAll('.lang-btn').forEach(function(btn) {
-                btn.classList.toggle('active', btn.textContent.trim() === (lang === 'en' ? 'EN' : '中文'));
-            });
-            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-            localStorage.setItem('lang', lang);
-        }
-        // Auto-detect: saved preference > browser language > default EN
-        var saved = localStorage.getItem('lang');
-        var lang = saved || (navigator.language.startsWith('zh') ? 'zh' : 'en');
-        setLang(lang);
-    </script>
-</body>
-</html>
+<section class="block wrap questions" id="faq"><div><p class="kicker">FAQ</p>
+<h2>Common questions</h2><a class="inline" id="support" href="mailto:hello@lessonos.app">Contact support<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></div>
+<div><details><summary>Do I need an account?<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></summary><p>No. Add your first class and start taking attendance on your phone. Students don’t need the app either.</p></details><details><summary>Can I use it on more than one device?<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></summary><p>Each device keeps its own records. There’s no live sync. With Pro, back up and restore on iOS with iCloud or on Android with Google Drive.</p></details><details><summary>Can I collect payments in the app?<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></summary><p>Pro lets you record payments you’ve received. Collect the money separately, then log it in LessonOS.</p></details><details><summary>What happens if I cancel Pro?<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></summary><p>You keep Pro until your paid period ends. Your records stay on your device. Free limits apply when you add or change records.</p></details><details><summary>I already use LessonOS. Does my plan change?<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></summary><p>Normal updates and compatible full restores keep your earlier Free limits. Lifetime and earlier paid Pro or Business purchases keep Pro. Restore purchases with the original store account. Purchases don’t transfer between Apple and Google.</p></details></div></section>
+<section id="download" class="block"><h2>Ready for your next class?</h2>
+<p>Free on iPhone, iPad and Android.</p><div class="stores">
+    <a href="https://apps.apple.com/app/lessonos/id6761799063" aria-label="App Store · iPhone &amp; iPad">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.1.7c.2 1.6-.5 3.1-1.3 4.1-1 1.2-2.5 2-3.9 1.9-.2-1.6.6-3.2 1.5-4.2.9-1 2.4-1.7 3.7-1.8ZM21.8 17.7c-.5 1.3-1.1 2.4-2 3.6-1 1.3-2 2.2-3.3 2.2-1.4 0-2.2-.9-4.1-.9-1.8 0-2.6.9-4 .9-1.3 0-2.4-1.1-3.5-2.6C2 17 1.2 11.7 3.3 8.8c1.1-1.6 2.8-2.5 4.5-2.5 1.6 0 3.2 1.1 4.2 1.1 1.1 0 3.1-1.3 5-1.2 1.3.1 3.1.6 4.4 2.4-4 2.3-3.4 7.5.4 9.1Z"/></svg>
+    <span><small>Download on the</small>App Store</span></a>
+    <a href="https://play.google.com/store/apps/details?id=com.cjtoolseram.lessonos" aria-label="Google Play · Android"><svg aria-hidden="true" viewBox="0 0 24 26"><path fill="#32bcff" d="M2 1L14 13 2 25Q1 24 1 23V3Q1 2 2 1"/><path fill="#22d481" d="M2 1Q3 0 5 1L18 8.6 14 13Z"/><path fill="#ffd352" d="M14 13l4-4.4 5 3q1.8 1.4 0 2.8l-5 3Z"/><path fill="#ff5059" d="M14 13l4 4.4L5 25q-2 1-3 0Z"/></svg>
+    <span><small>GET IT ON</small>Google Play</span></a></div></section></main>
+<footer class="wrap"><a class="logo" href="/"><img width="64" height="64" alt="" src="/apple-touch-icon.png">Lesson<span>OS</span></a><small>© 2026 LessonOS</small>
+<a href="/qr-check-in/">QR guide</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+<a href="mailto:hello@lessonos.app">hello@lessonos.app</a></footer>
+</body></html>

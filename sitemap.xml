@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lessonos.app/</loc></url>
   <url><loc>https://lessonos.app/martial-arts-attendance/</loc></url>
-  <url><loc>https://lessonos.app/privacy.html</loc></url>
-  <url><loc>https://lessonos.app/terms.html</loc></url>
+  <url><loc>https://lessonos.app/dance-class-attendance/</loc></url>
+  <url><loc>https://lessonos.app/fitness-class-attendance/</loc></url>
+  <url><loc>https://lessonos.app/tutor-attendance/</loc></url>
+  <url><loc>https://lessonos.app/zh/</loc></url>
+  <url><loc>https://lessonos.app/zh/martial-arts-attendance/</loc></url>
+  <url><loc>https://lessonos.app/zh/dance-class-attendance/</loc></url>
+  <url><loc>https://lessonos.app/zh/fitness-class-attendance/</loc></url>
+  <url><loc>https://lessonos.app/zh/tutor-attendance/</loc></url>
+  <url><loc>https://lessonos.app/privacy</loc></url>
+  <url><loc>https://lessonos.app/terms</loc></url>
 </urlset>
